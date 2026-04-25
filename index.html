@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لمتنا - نسخة التحدي الكبرى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --main-orange: #e67e22; --bg-light: #fff5e6; --red-del: #e74c3c; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-light); margin: 0; padding: 20px; direction: rtl; }
+        .page-wrapper { max-width: 1000px; margin: auto; padding-bottom: 50px; }
+        
+        header { text-align: center; margin-bottom: 20px; }
+        .top-logo { width: 130px; mix-blend-mode: multiply; }
+
+        .section-title { background: var(--main-orange); color: white; padding: 10px 20px; border-radius: 10px; display: inline-block; margin-bottom: 15px; font-weight: bold; }
+        
+        .countries-box { border: 3px solid var(--main-orange); border-radius: 20px; padding: 20px; margin-bottom: 30px; background: white; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
+        .other-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+
+        .game-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; border: 1px solid #eee; text-align: center; }
+        .game-card:hover { transform: translateY(-5px); border-color: var(--main-orange); }
+        .icon-area { height: 90px; display: flex; justify-content: center; align-items: center; font-size: 2.8rem; background: #fffdfb; }
+        .label { background-color: var(--main-orange); color: white; padding: 8px; font-weight: bold; font-size: 0.9rem; }
+
+        .dashboard { display: grid; grid-template-columns: 1fr 350px; gap: 20px; }
+        .card { background: white; border-radius: 20px; padding: 20px; border: 1px solid #eee; }
+        
+        .team-input-group { display: flex; gap: 8px; margin-bottom: 15px; }
+        input { flex: 1; padding: 10px; border-radius: 10px; border: 2px solid #eee; font-family: 'Cairo'; outline: none; }
+        .btn-add { background: var(--main-orange); color: white; border: none; padding: 0 20px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+        .team-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; border: 1px solid #f0f0f0; border-radius: 10px; margin-bottom: 8px; font-weight: bold; }
+        .team-row.active { border: 2px solid var(--main-orange); background: #fff9f0; transform: scale(1.02); }
+        .delete-btn { background: var(--red-del); color: white; border: none; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 10px; }
+
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        .modal-content { background: white; padding: 30px; border-radius: 25px; text-align: center; max-width: 500px; width: 95%; position: relative; border-bottom: 10px solid var(--main-orange); }
+        .timer-in-game { width: 70px; height: 70px; border: 4px solid var(--main-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; color: var(--main-orange); margin: 0 auto 20px auto; }
+        .q-text { font-size: 1.6rem; font-weight: 700; margin-bottom: 25px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .opt-btn { background: white; border: 2px solid #eee; padding: 15px; border-radius: 12px; font-family: 'Cairo'; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .opt-btn:hover { background: #fff9f0; border-color: var(--main-orange); }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .shake-input { animation: shake 0.4s ease-in-out; border-color: var(--red-del) !important; }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <header><img src="logo.png" alt="لمتنا" class="top-logo"></header>
+
+        <div class="section-title">🌍 قسم الدول</div>
+        <div class="countries-box">
+            <div class="game-card" onclick="launch('أعلام')"><div class="icon-area">🚩</div><div class="label">أعلام</div></div>
+            <div class="game-card" onclick="launch('عملات')"><div class="icon-area">💰</div><div class="label">عملات</div></div>
+            <div class="game-card" onclick="launch('لغات ولهجات')"><div class="icon-area">🗣️</div><div class="label">لغات ولهجات</div></div>
+            <div class="game-card" onclick="launch('جغرافيا')"><div class="icon-area">🗺️</div><div class="label">جغرافيا</div></div>
+        </div>
+
+        <div class="section-title">🎮 التحديات</div>
+        <div class="other-games">
+            <div class="game-card" onclick="launch('رتب الحروف')"><div class="icon-area">🔡</div><div class="label">رتب الحروف</div></div>
+            <div class="game-card" onclick="launch('قلد الرقصة')"><div class="icon-area">💃</div><div class="label">قلد الرقصة</div></div>
+            <div class="game-card" onclick="launch('تحدي السرعة')"><div class="icon-area">⚡</div><div class="label">تحدي السرعة</div></div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="section-title" style="font-size: 0.8rem;">إدارة الأفرقة</div>
+                <div class="team-input-group">
+                    <input type="text" id="t-input" placeholder="اكتبي اسم الفريق...">
+                    <button class="btn-add" onclick="addTeam()">إضافة +</button>
+                </div>
+                <div id="teams-list"></div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <h3 id="current-turn">سجلي الأفرقة للبدء</h3>
+                <div id="round-info" style="font-weight: 900; color: var(--main-orange);">الجولة: 1</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <div class="timer-in-game" id="game-timer">60</div>
+            <div id="q-body">
+                <img id="m-img" style="width:180px; border-radius:12px; margin-bottom:15px; display:none;">
+                <div id="m-text" class="q-text"></div>
+            </div>
+            <div id="m-options" class="options-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        let teams = [], turn = 0, round = 1, clock;
+
+        // وظيفة توليد الصوت برمجياً لضمان العمل 100%
+        function playSound(type) {
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = context.createOscillator();
+            const gainNode = context.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(context.destination);
+
+            if (type === 'correct') {
+                // صوت "نغمة نجاح"
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(523.25, context.currentTime); // C5
+                oscillator.frequency.exponentialRampToValueAtTime(880, context.currentTime + 0.1); // A5
+                gainNode.gain.setValueAtTime(0.5, context.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.3);
+            } else {
+                // صوت "طنين خطأ"
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(220, context.currentTime); // A3
+                oscillator.frequency.exponentialRampToValueAtTime(110, context.currentTime + 0.1); // A2
+                gainNode.gain.setValueAtTime(0.3, context.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.3);
+            }
+
+            oscillator.start();
+            oscillator.stop(context.currentTime + 0.3);
+        }
+
+        const db = {
+            'أعلام': [
+                {q:'SA', opts:['السعودية','مصر','الأردن','عمان'], a:'السعودية'},
+                {q:'QA', opts:['البحرين','قطر','الإمارات','الكويت'], a:'قطر'},
+                {q:'TR', opts:['تركيا','تونس','المغرب','سوريا'], a:'تركيا'},
+                {q:'PS', opts:['فلسطين','السودان','اليمن','لبنان'], a:'فلسطين'},
+                {q:'JP', opts:['اليابان','الصين','كوريا','تايلاند'], a:'اليابان'},
+                {q:'EG', opts:['مصر','العراق','ليبيا','الجزائر'], a:'مصر'},
+                {q:'AE', opts:['الإمارات','الكويت','البحرين','السعودية'], a:'الإمارات'}
+            ],
+            'عملات': [
+                {q:'ما هي عملة بريطانيا؟', opts:['الجنيه الإسترليني','اليورو','الدولار','الين'], a:'الجنيه الإسترليني'},
+                {q:'عملة المغرب؟', opts:['الدرهم','الدينار','الريال','الجنيه'], a:'الدرهم'},
+                {q:'عملة اليابان؟', opts:['الين','اليوان','البيزو','الروبل'], a:'الين'},
+                {q:'عملة الكويت؟', opts:['الدينار','الريال','الدرهم','الدولار'], a:'الدينار'},
+                {q:'عملة تركيا؟', opts:['الليرة','الدينار','اليورو','الريال'], a:'الليرة'}
+            ],
+            'لغات ولهجات': [
+                {q:'"بزاف" بالمغربي تعني؟', opts:['كثير','بسرعة','قبيح','بعيد'], a:'كثير'},
+                {q:'"شكون" تعني؟', opts:['مَنْ؟','أين؟','لماذا؟','كيف؟'], a:'مَنْ؟'},
+                {q:'"هلبة" بالليبي تعني؟', opts:['كثير جداً','قليل','بسرعة','جميل'], a:'كثير جداً'},
+                {q:'"مزيان" تعني؟', opts:['جيد/جميل','سيء','صغير','كبير'], a:'جيد/جميل'},
+                {q:'"أبي" بالتركي تعني؟', opts:['أخي الكبير','أبي','صديقي','عمي'], a:'أخي الكبير'}
+            ],
+            'جغرافيا': [
+                {q:'أكبر قارة في العالم؟', opts:['آسيا','أفريقيا','أوروبا','أمريكا'], a:'آسيا'},
+                {q:'أين يقع تاج محل؟', opts:['الهند','باكستان','إيران','تركيا'], a:'الهند'},
+                {q:'أصغر دولة في العالم؟', opts:['الفاتيكان','موناكو','البحرين','قطر'], a:'الفاتيكان'}
+            ],
+            'رتب الحروف': ['م - ب - خ - ر - ه','ش - ا - ح - ن - ه','ك - ت - ا - ب','ج - و - ا - ل'],
+            'قلد الرقصة': ['قلد رقصة السامري','قلد مشية رائد الفضاء','قلد رقصة الروبوت'],
+            'تحدي السرعة': ['3 دول تبدأ بحرف الـ س في 5 ثواني','اذكر 4 أجهزة كهربائية بسرعة']
+        };
+
+        function addTeam() {
+            let n = document.getElementById('t-input').value;
+            if(n) { teams.push({name:n, score:0}); document.getElementById('t-input').value=''; updateUI(); }
+        }
+
+        function removeTeam(idx) {
+            teams.splice(idx, 1);
+            if(turn >= teams.length) turn = 0;
+            updateUI();
+        }
+
+        function updateUI() {
+            const list = document.getElementById('teams-list');
+            list.innerHTML = teams.map((t, i) => `
+                <div class="team-row ${i===turn && teams.length > 0 ? 'active' : ''}">
+                    <div style="display:flex; align-items:center;">
+                        <button class="delete-btn" onclick="removeTeam(${i})">🗑️</button>
+                        <span style="margin-right:10px;">${t.name}</span>
+                    </div>
+                    <span>${t.score} نقطة</span>
+                </div>
+            `).join('');
+            document.getElementById('current-turn').innerText = teams.length > 0 ? "دور: " + teams[turn].name : "سجلي الأفرقة للبدء";
+        }
+
+        function launch(cat) {
+            if(teams.length === 0) {
+                const input = document.getElementById('t-input');
+                input.classList.add('shake-input');
+                setTimeout(() => input.classList.remove('shake-input'), 400);
+                return;
+            }
+            const modal = document.getElementById('game-modal');
+            const opts = document.getElementById('m-options');
+            const img = document.getElementById('m-img');
+            const txt = document.getElementById('m-text');
+            modal.style.display = 'flex';
+            img.style.display = 'none'; opts.innerHTML = ''; txt.innerText = '';
+
+            let pool = db[cat];
+            let item = pool[Math.floor(Math.random()*pool.length)];
+
+            if(['أعلام','عملات','لغات ولهجات','جغرافيا'].includes(cat)) {
+                if(cat === 'أعلام') { img.src = `https://flagcdn.com/w320/${item.q.toLowerCase()}.png`; img.style.display = 'block'; }
+                else { txt.innerText = item.q; }
+                item.opts.forEach(o => {
+                    let btn = document.createElement('button'); btn.className = 'opt-btn'; btn.innerText = o;
+                    btn.onclick = () => handleResult(o === item.a); opts.appendChild(btn);
+                });
+            } else {
+                txt.innerText = (typeof item === 'string') ? item : item.q;
+                createActionBtns(opts);
+            }
+            startTimer(cat === 'تحدي السرعة' ? 30 : 60);
+        }
+
+        function createActionBtns(area) {
+            let w = document.createElement('button'); w.className = 'opt-btn'; w.style.background = '#27ae60'; w.style.color='white';
+            w.innerText = 'صح ✅'; w.onclick = () => handleResult(true);
+            let l = document.createElement('button'); l.className = 'opt-btn'; l.style.background = '#e74c3c'; l.style.color='white';
+            l.innerText = 'خطأ ❌'; l.onclick = () => handleResult(false);
+            area.appendChild(w); area.appendChild(l);
+        }
+
+        function handleResult(isCorrect) {
+            clearInterval(clock);
+            
+            // تشغيل الصوت المدمج الجديد
+            playSound(isCorrect ? 'correct' : 'wrong');
+
+            if(isCorrect) teams[turn].score += 10;
+
+            setTimeout(() => {
+                document.getElementById('game-modal').style.display = 'none';
+                if(teams.length > 0) { turn = (turn + 1) % teams.length; if(turn === 0) round++; }
+                document.getElementById('round-info').innerText = "الجولة: " + round;
+                updateUI();
+            }, 1000);
+        }
+
+        function startTimer(s) {
+            clearInterval(clock); let t = s; document.getElementById('game-timer').innerText = t;
+            clock = setInterval(() => { t--; document.getElementById('game-timer').innerText = t; if(t<=0) handleResult(false); }, 1000);
+        }
+    </script>
+</body>
+</html>
